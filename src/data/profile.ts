@@ -41,6 +41,7 @@ export const works: Work[] = [
       "Ajudei a construir, do zero, um assistente feito para reduzir o tempo operacional de quem lida com muitas mensagens por dia. Fui responsável pelo pipeline que transforma mensagens em dados estruturados e prioridades.",
     stack: ["Python", "LLM", "Dados estruturados"],
     figure: "triage",
+    href: "/trabalho/assistente-de-mensagens",
   },
   {
     title: "Controle de acesso por papéis",
