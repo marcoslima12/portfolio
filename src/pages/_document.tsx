@@ -1,22 +1,20 @@
-import { Html, Head, Main, NextScript } from "next/document";
+import { Head, Html, Main, NextScript } from "next/document";
+
+/** Runs before first paint, so the page never flashes the wrong theme. */
+const themeScript = `
+  try {
+    var saved = localStorage.getItem("theme");
+    var prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+    if (saved === "dark" || (!saved && prefersDark)) document.documentElement.classList.add("dark");
+  } catch (e) {}
+`;
 
 export default function Document() {
   return (
-    <Html lang="en">
-      <Head>
-        <link
-          rel="stylesheet"
-          type="text/css"
-          charSet="UTF-8"
-          href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.6.0/slick.min.css"
-        />
-        <link
-          rel="stylesheet"
-          type="text/css"
-          href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.6.0/slick-theme.min.css"
-        />
-      </Head>
-      <body className="font-roboto bg-dark-primary text-dark-text">
+    <Html lang="pt-BR">
+      <Head />
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <Main />
         <NextScript />
       </body>

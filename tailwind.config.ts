@@ -1,30 +1,29 @@
 import type { Config } from "tailwindcss";
 
+const token = (name: string) => `rgb(var(--color-${name}) / <alpha-value>)`;
+
 const config: Config = {
   darkMode: "class",
-  content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./src/**/*.{ts,tsx}"],
   theme: {
+    container: {
+      center: true,
+      padding: { DEFAULT: "1.25rem", sm: "2rem", lg: "3rem" },
+      screens: { sm: "640px", md: "768px", lg: "1024px", xl: "1280px" },
+    },
     extend: {
       colors: {
-        light: {
-          primary: "#F3F7EC",
-          text: "#2C3132",
-        },
-        dark: {
-          primary: "#2C3132",
-          text: "#F3F7EC",
-        },
-        highlight: "#E88D67",
+        page: token("page"),
+        surface: token("surface"),
+        content: token("content"),
+        muted: token("muted"),
+        line: token("line"),
+        coral: "#FF8A5C",
+        ink: "#161314",
       },
-    },
-    fontFamily: {
-      roboto: ['Roboto']
     },
   },
   plugins: [],
 };
+
 export default config;

@@ -1,27 +1,73 @@
-@import url("https://fonts.googleapis.com/css2?family=Anton&family=Jersey+10&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-.slick-dots li button:before {
-  @apply text-light-text;
+@layer base {
+  :root {
+    --color-page: 255 255 255;
+    --color-surface: 243 242 242;
+    --color-content: 22 19 20;
+    --color-muted: 88 82 84;
+    --color-line: 208 203 205;
+    color-scheme: light;
+  }
+
+  .dark {
+    --color-page: 22 19 20;
+    --color-surface: 36 32 34;
+    --color-content: 255 255 255;
+    --color-muted: 189 182 185;
+    --color-line: 74 68 71;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+
+  body {
+    @apply bg-page text-content antialiased;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-current;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
-.slick-dots li.slick-active button:before {
-  @apply text-light-text;
-}
+@layer components {
+  .heading {
+    @apply text-balance font-bold tracking-tight;
+    font-stretch: 112%;
+  }
 
-.dark .slick-dots li button:before {
-  @apply text-dark-text;
-}
+  .link {
+    @apply font-semibold underline decoration-coral decoration-2 underline-offset-4 hover:decoration-4;
+  }
 
-.dark .slick-dots li.slick-active button:before {
-  @apply text-dark-text;
-}
+  /* Highlighter stroke. Use it only on the few phrases that matter most. */
+  .marker {
+    @apply box-decoration-clone text-ink;
+    margin-inline: -0.08em;
+    padding-inline: 0.14em;
+    background: linear-gradient(176deg, transparent 11%, theme("colors.coral") 12% 98%, transparent 99%);
+  }
 
-@media (max-width: 640px) {
-  .slick-dots {
-    display: none;
+  .button {
+    @apply inline-block rounded px-6 py-4 font-bold transition-colors sm:px-7;
+  }
+
+  .button-primary {
+    @apply bg-content text-page hover:bg-coral hover:text-ink;
+  }
+
+  .button-accent {
+    @apply bg-coral text-ink hover:bg-white;
   }
 }

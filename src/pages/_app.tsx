@@ -1,14 +1,13 @@
-import { NavProvider } from "@/contexts/navContext";
-import { ThemeProvider } from "@/contexts/themeContext";
-import "@/styles/globals.css";
 import type { AppProps } from "next/app";
+import { Archivo } from "next/font/google";
+import "@/styles/globals.css";
+
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"] });
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
-    <ThemeProvider>
-      <NavProvider>
-        <Component {...pageProps} />
-      </NavProvider>
-    </ThemeProvider>
+    <div className={archivo.className}>
+      <Component {...pageProps} />
+    </div>
   );
 }
