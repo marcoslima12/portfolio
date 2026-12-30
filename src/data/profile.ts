@@ -10,11 +10,11 @@ export const links = {
 };
 
 export const navigation = [
-  { label: "Trabalho", href: "#trabalho" },
-  { label: "Experiência", href: "#experiencia" },
-  { label: "Competências", href: "#competencias" },
-  { label: "Sobre", href: "#sobre" },
-  { label: "Contato", href: "#contato" },
+  { label: "Trabalho", href: "/#trabalho" },
+  { label: "Experiência", href: "/#experiencia" },
+  { label: "Competências", href: "/#competencias" },
+  { label: "Sobre", href: "/#sobre" },
+  { label: "Contato", href: "/#contato" },
 ];
 
 export interface Work {
@@ -22,6 +22,8 @@ export interface Work {
   description: string;
   stack: string[];
   figure: FigureName;
+  /** Page with the full case study, when there is one. */
+  href?: string;
 }
 
 export const works: Work[] = [
@@ -31,6 +33,7 @@ export const works: Work[] = [
       "Construí um agente de carreira que conversa com o colaborador e decide, a cada etapa, onde buscar os dados para responder conforme o contexto de cada pessoa. Cuidei também da segurança, do custo e da avaliação automática das recomendações feitas por IA.",
     stack: ["Tool calling", "RAG", "Guardrails", "Evals"],
     figure: "agent",
+    href: "/trabalho/agente-de-carreira",
   },
   {
     title: "Produto de IA para cliente enterprise",

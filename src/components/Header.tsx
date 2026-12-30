@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useState } from "react";
 import { Logo } from "@/components/Logo";
 import { navigation } from "@/data/profile";
@@ -27,21 +28,21 @@ export const Header = () => {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-page">
       <div className="container flex h-16 items-center justify-between lg:h-20">
-        <a href="#inicio" aria-label="marcante, início" className="flex">
+        <Link href="/#inicio" aria-label="marcante, início" className="flex">
           <Logo className="text-2xl lg:text-[1.75rem]" />
-        </a>
+        </Link>
 
         <div className="flex items-center gap-2">
           <nav aria-label="Principal" className="hidden lg:block">
             <ul className="flex">
               {navigation.map(({ label, href }) => (
                 <li key={href}>
-                  <a
+                  <Link
                     href={href}
                     className="px-4 py-3 text-sm font-medium decoration-coral decoration-2 underline-offset-8 hover:underline"
                   >
                     {label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -68,9 +69,9 @@ export const Header = () => {
         <ul className="container py-4">
           {navigation.map(({ label, href }) => (
             <li key={href}>
-              <a href={href} onClick={() => setIsOpen(false)} className="block py-4 text-2xl font-semibold">
+              <Link href={href} onClick={() => setIsOpen(false)} className="block py-4 text-2xl font-semibold">
                 {label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
